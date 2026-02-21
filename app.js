@@ -5,7 +5,9 @@ const app=express();
 const PORT=3000;
 const userRouter=require('./routes/users');
 const loginRouter=require('./routes/login');
-const courseRouter=require('./routes/courses')
+const courseRouter=require('./routes/courses');
+const gradesRouter=require('./routes/grades');
+const enrollmentRouter=require('./routes/enrollments');
 const jwt = require('jsonwebtoken');
 app.use(express.json());
 
@@ -17,6 +19,8 @@ app.use('/login',loginRouter);
 app.use(authenticateToken);
 app.use('/users',userRouter);
 app.use('/courses',courseRouter);
+app.use('/grades',gradesRouter);
+app.use('/enrollments',enrollmentRouter);
 
 app.listen(PORT, function(){
     console.log('server is running in port: '+ PORT);
